@@ -1,0 +1,752 @@
+/* Feuille de style commune aux deux versions du site : index.html (français) et ro.html (roumain). */
+
+/* Mise en page : bandeau bleu en ouverture et en clôture, contenu aligné à gauche sur 1200px,
+   services posés comme un carrelage (joints de 1px), mètre ruban jaune en séparation.
+   Couleurs : le bleu, le jaune et le rouge du drapeau moldave. Le rouge reste rare : chiffres
+   du mètre ruban, petit drapeau des intitulés et troisième panneau de « L'avantage ». */
+:root {
+  --bg: #F2F4F8;
+  --surface: #FFFFFF;
+  --ink: #0F172E;
+  --muted: #55607C;
+  --line: #D3D9E6;
+
+  --bleu: #0046AE;            /* bleu du drapeau moldave */
+  --bleu-texte: #0046AE;      /* le même bleu quand il sert de couleur de texte */
+  --sur-bleu: #FFFFFF;
+  --sur-bleu-doux: #C7D3FA;
+  --sur-bleu-trait: rgba(255, 255, 255, .28);
+  --sur-bleu-contour: rgba(255, 255, 255, .6);
+  --jaune: #FFD200;           /* jaune du drapeau, et celui du mètre ruban */
+  --jaune-clair: #FFE14D;
+  --sur-jaune: #0F172E;
+  --rouge: #CC092F;           /* rouge du drapeau */
+  --sur-rouge: #FFFFFF;
+  --ombre: rgba(8, 14, 36, .35);
+  --outil-ombre: rgba(15, 23, 46, .3);   /* petits détails sombres des outils dessinés */
+
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --point-i-coupe: 25.5%;       /* hauteur où s'arrête le point du i (mesurée sur la police) */
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0B1020;
+    --surface: #121A31;
+    --ink: #ECEFF7;
+    --muted: #9BA6C2;
+    --line: #27314F;
+    --bleu-texte: #8FA8FF;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+::selection { background: var(--jaune); color: var(--sur-jaune); }
+
+:focus-visible { outline: 3px solid var(--bleu-texte); outline-offset: 3px; border-radius: 4px; }
+.hero :focus-visible, .contact :focus-visible { outline-color: var(--jaune); }
+
+.evitement {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 30;
+  padding: .7rem 1rem;
+  border-radius: 6px;
+  background: var(--jaune);
+  color: var(--sur-jaune);
+  font-weight: 600;
+  text-decoration: none;
+}
+.evitement:focus { top: 1rem; }
+
+/* Mots qui restent sur la même ligne. */
+.insecable { white-space: nowrap; }
+
+/* Texte réservé aux lecteurs d'écran. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- Éléments partagés ---------- */
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.7rem;
+  line-height: 1;
+  letter-spacing: -.03em;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--sur-bleu);
+}
+/* La marge négative annule le padding : il laisse seulement un peu de place pour peindre le point. */
+.point-i { display: inline-block; line-height: 1; padding-inline: .2em; margin-inline: -.2em; color: var(--jaune); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  /* Seul le point du i passe en jaune, la barre reste blanche. */
+  .point-i {
+    background-image: linear-gradient(to bottom, var(--jaune) 0, var(--jaune) var(--point-i-coupe), var(--sur-bleu) var(--point-i-coupe));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: .8rem 1.6rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .15s ease, background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-jaune { background: var(--jaune); color: var(--sur-jaune); }
+.btn-jaune:hover { background: var(--jaune-clair); }
+.btn-contour { border-color: var(--sur-bleu-trait); color: var(--sur-bleu); }
+.btn-contour:hover { background: var(--sur-bleu); border-color: var(--sur-bleu); color: var(--bleu); }
+.btn-petit { min-height: 2.6rem; padding: .5rem 1.1rem; font-size: .95rem; font-variant-numeric: tabular-nums; }
+
+.kicker {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--bleu-texte);
+}
+/* Petit drapeau moldave (bleu, jaune, rouge) devant chaque intitulé. */
+.kicker::before {
+  content: "";
+  flex: none;
+  width: 1.5rem;
+  height: .75rem;
+  margin-right: .8rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--bleu) 0 33.4%, var(--jaune) 33.4% 66.7%, var(--rouge) 66.7%);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.hero .kicker::before, .contact .kicker::before { box-shadow: 0 0 0 1px var(--sur-bleu-contour); }
+
+.section { padding-block: clamp(4rem, 9vw, 7.5rem); }
+.section-head {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 52rem;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.section-head p { max-width: 60ch; font-size: 1.1rem; color: var(--muted); }
+
+/* ---------- Ouverture ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--bleu);
+  color: var(--sur-bleu);
+}
+/* Quadrillage de plan, visible surtout vers la droite. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--sur-bleu-trait) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sur-bleu-trait) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: .32;
+  -webkit-mask-image: linear-gradient(115deg, transparent 40%, #000 100%);
+  mask-image: linear-gradient(115deg, transparent 40%, #000 100%);
+  pointer-events: none;
+}
+.hero > .wrap { position: relative; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+}
+.nav { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2rem); }
+.nav .lien { font-size: .98rem; font-weight: 500; text-decoration: none; }
+.nav .lien:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* Choix de la langue (FR / RO) : la langue affichée est en blanc, l'autre est un lien vers la page traduite. */
+.langues {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  border: 2px solid var(--sur-bleu-trait);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  line-height: 1;
+}
+.langue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  min-height: calc(2.6rem - 10px);
+  padding-inline: .5rem;
+  border-radius: 999px;
+  color: var(--sur-bleu);
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+.langue[aria-current] { background: var(--sur-bleu); color: var(--bleu); }
+a.langue:hover { background: var(--sur-bleu-trait); }
+
+.hero-body {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 4.5rem);
+}
+.hero .kicker { color: var(--sur-bleu-doux); }
+/* Le h1 réunit l'intitulé du métier (lu par les moteurs de recherche) et le slogan. */
+.hero h1 { display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); font-size: inherit; font-weight: inherit; }
+.hero h1 .slogan {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.9rem, 21vw, 10rem);
+  font-variation-settings: "opsz" 96;
+  line-height: .86;
+  letter-spacing: -.045em;
+}
+.hero h1 em { font-style: normal; color: var(--jaune); }
+/* En roumain, la virgule sous le Ș demande un peu plus d'interligne pour ne pas toucher la ligne du dessous. */
+:lang(ro) .hero h1 .slogan { line-height: .98; }
+
+.proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem .9rem;
+  min-height: 1.3em;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+.proof-label {
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sur-bleu-doux);
+}
+.proof-word {
+  display: inline-block;
+  white-space: nowrap;
+  transition: opacity .28s ease, transform .28s ease;
+}
+.proof-word::before { content: "→ "; color: var(--jaune); }
+.proof-word.is-out { opacity: 0; transform: translateY(.4em); }
+
+/* Outils dessinés aux couleurs du site. Règle unique : même hauteur pour tous et même écart
+   (--g) entre deux outils voisins, à l'horizontale comme à la verticale. Chaque dessin est cadré
+   au plus juste, donc l'écart se mesure bien d'outil à outil. Deux rangées (5 + 4) sous le titre
+   sur petit écran, trois rangées de trois à droite du titre sur grand écran.
+   L'outil qui correspond à l'exemple affiché sous le titre est mis en avant. */
+.outils {
+  --g: clamp(10px, 3.4vw, 18px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--g);
+  width: 100%;
+  max-width: 34rem;
+  container-type: inline-size;
+  --outil-metal: var(--sur-bleu);
+  --outil-manche: var(--jaune);
+  --outil-accent: var(--rouge);
+}
+.rang { display: contents; }
+.outil {
+  position: relative;
+  flex: none;
+  order: var(--m);
+  height: 17vw;
+  height: calc((100cqw - 3 * var(--g)) / 4.72);
+  animation: pose .55s cubic-bezier(.2, .9, .3, 1.25) backwards;
+  animation-delay: calc(var(--i) * 80ms + 150ms);
+}
+.outil::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: calc(104% * max(1, var(--r)));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--sur-bleu);
+  opacity: 0;
+  scale: .6;
+  transition: opacity .35s ease, scale .35s ease;
+}
+.outil svg { position: relative; display: block; width: auto; height: 100%; overflow: visible; transition: transform .25s ease; }
+.outil:hover svg { transform: rotate(-8deg) scale(1.08); }
+.outil.is-actif { z-index: 1; }
+.outil.is-actif::before { opacity: .14; scale: 1; }
+.outil.is-actif svg { transform: scale(1.12); animation: secoue .7s ease; }
+@keyframes pose { from { opacity: 0; transform: translateY(-1.75rem) rotate(-16deg) scale(.8); } }
+@keyframes secoue {
+  0% { transform: scale(1) rotate(0); }
+  30% { transform: scale(1.16) rotate(-10deg); }
+  60% { transform: scale(1.14) rotate(7deg); }
+  100% { transform: scale(1.12) rotate(0); }
+}
+
+/* Planche des dessins d'outils, réutilisés dans le bandeau et dans les cases de services.
+   Les couleurs viennent de l'endroit où l'outil est affiché (--outil-metal, --outil-manche, --outil-accent). */
+.dessins { position: absolute; width: 0; height: 0; overflow: hidden; }
+symbol { overflow: visible; }
+.o-metal { fill: var(--outil-metal); }
+.o-manche { fill: var(--outil-manche); }
+.o-accent { fill: var(--outil-accent); }
+.o-detail { fill: var(--outil-ombre); }
+.o-trait { fill: none; stroke: var(--outil-metal); stroke-linecap: round; stroke-linejoin: round; }
+.o-rayon { fill: none; stroke: var(--outil-manche); stroke-width: 4; stroke-linecap: round; }
+
+.hero-foot { display: grid; gap: 1.75rem 3rem; align-items: end; }
+.lead { max-width: 54ch; font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: var(--sur-bleu-doux); }
+.lead strong { font-weight: 600; color: var(--sur-bleu); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* ---------- Mètre ruban ---------- */
+
+.metre { position: relative; height: 3.5rem; overflow: hidden; background: var(--jaune); }
+.metre-bande {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6400px;
+  background:
+    linear-gradient(90deg, var(--sur-jaune) 0 2px, transparent 2px) 0 0 / 100px 1.5rem repeat-x,
+    linear-gradient(90deg, var(--sur-jaune) 0 1px, transparent 1px) 0 0 / 50px 1rem repeat-x,
+    linear-gradient(90deg, var(--sur-jaune) 0 1px, transparent 1px) 0 0 / 10px .55rem repeat-x;
+  will-change: transform;
+}
+.metre-bande span {
+  position: absolute;
+  bottom: .4rem;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--rouge);
+}
+
+/* ---------- Repères : l'essentiel en quatre points ---------- */
+
+.reperes-bande { background: var(--surface); border-bottom: 1px solid var(--line); }
+.reperes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.reperes > div {
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  padding: 1.5rem clamp(1rem, 2vw, 1.75rem);
+  border-left: 1px solid var(--line);
+}
+.reperes > div:first-child { padding-left: 0; border-left: 0; }
+.reperes dt {
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.reperes dd {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+/* ---------- Services : le carrelage ---------- */
+
+.carrelage {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+.carreau {
+  display: grid;
+  align-content: space-between;
+  gap: 2.5rem;
+  min-height: 15rem;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  background: var(--surface);
+  transition: background-color .2s ease, color .2s ease;
+  --outil-metal: var(--ink);
+  --outil-manche: var(--bleu-texte);
+  --outil-accent: var(--rouge);
+}
+.carreau-tete { display: grid; justify-items: start; gap: .9rem; }
+.carreau-outil { width: 3.25rem; height: 3.25rem; overflow: visible; }
+.carreau h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.carreau p { font-size: .98rem; line-height: 1.5; color: var(--muted); transition: color .2s ease; }
+@media (hover: hover) {
+  .carreau:hover { background: var(--bleu); color: var(--sur-bleu); --outil-metal: var(--sur-bleu); --outil-manche: var(--jaune); }
+  .carreau:hover p { color: var(--sur-bleu-doux); }
+}
+.hors-liste { margin-top: 1.75rem; max-width: 60ch; color: var(--muted); }
+.hors-liste a { color: var(--bleu-texte); font-weight: 600; text-underline-offset: 4px; }
+
+/* ---------- Réalisations : photos de chantier ---------- */
+
+.realisations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
+.realisation { display: grid; align-content: start; gap: .9rem; }
+/* Toutes les photos sont recadrées au même format ; --cadrage choisit la partie visible. */
+.realisation img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% var(--cadrage, 50%);
+  background: var(--line);
+}
+.realisation figcaption { display: grid; gap: .3rem; }
+.realisation-metier {
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--bleu-texte);
+}
+.realisation-titre {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+/* ---------- L'artisan : portrait et présentation ---------- */
+
+.artisan { display: grid; align-items: center; gap: clamp(2.25rem, 6vw, 5rem); }
+/* Cadre du portrait, posé sur un aplat jaune décalé. Tant que la photo n'est pas là, il montre quelques outils. */
+.portrait {
+  position: relative;
+  width: min(100% - 14px, 21rem);
+  aspect-ratio: 4 / 5;
+  margin-bottom: 14px;
+  background: var(--bleu);
+  box-shadow: 14px 14px 0 var(--jaune);
+}
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.portrait-attente {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  place-content: center;
+  place-items: center;
+  gap: 1.5rem 1.75rem;
+  background-image:
+    linear-gradient(var(--sur-bleu-trait) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sur-bleu-trait) 1px, transparent 1px);
+  background-size: 56px 56px;
+  --outil-metal: var(--sur-bleu);
+  --outil-manche: var(--jaune);
+  --outil-accent: var(--rouge);
+}
+.portrait-attente svg { display: block; width: auto; height: clamp(4rem, 18vw, 5.5rem); overflow: visible; }
+.artisan-texte { display: grid; justify-items: start; gap: 1.1rem; }
+.artisan-texte p:not(.kicker) { max-width: 56ch; font-size: 1.1rem; color: var(--muted); }
+.artisan-texte .btn { margin-top: .5rem; }
+
+/* ---------- L'avantage : 1 / 1 / 1 ---------- */
+
+.bande { background: var(--surface); border-block: 1px solid var(--line); }
+/* Trois panneaux côte à côte dans l'ordre du drapeau moldave : bleu, jaune, rouge. */
+.uns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.un { display: grid; align-content: start; gap: 1rem; padding: clamp(1.75rem, 3vw, 2.5rem); }
+.un:nth-child(1) { background: var(--bleu); color: var(--sur-bleu); }
+.un:nth-child(2) { background: var(--jaune); color: var(--sur-jaune); }
+.un:nth-child(3) { background: var(--rouge); color: var(--sur-rouge); }
+.un h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 .75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.un-chiffre {
+  font-size: clamp(5rem, 11vw, 9rem);
+  font-weight: 800;
+  line-height: .8;
+  letter-spacing: -.05em;
+}
+
+/* ---------- Méthode ---------- */
+
+.etapes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem clamp(1.5rem, 3vw, 2.5rem);
+  counter-reset: etape;
+}
+.etape {
+  display: grid;
+  align-content: start;
+  gap: .6rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ink);
+  counter-increment: etape;
+}
+.etape::before {
+  content: "Étape " counter(etape);   /* version roumaine : voir :lang(ro) juste en dessous */
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--bleu-texte);
+}
+:lang(ro) .etape::before { content: "Pasul " counter(etape); }
+.etape h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+.etape p { color: var(--muted); }
+
+/* ---------- Questions fréquentes ---------- */
+
+.faq { border-bottom: 1px solid var(--line); }
+.question {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: .75rem clamp(1.5rem, 5vw, 4rem);
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+.question h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.question p { max-width: 62ch; color: var(--muted); }
+
+/* ---------- Contact et pied de page ---------- */
+
+.contact { background: var(--bleu); color: var(--sur-bleu); }
+.contact > .wrap { padding-top: clamp(4rem, 9vw, 7.5rem); }
+.contact-grid { display: grid; gap: 2.5rem clamp(2rem, 6vw, 5rem); }
+.contact-texte { display: grid; gap: 1.25rem; }
+.contact .kicker { color: var(--sur-bleu-doux); }
+.contact h2 { font-size: clamp(2.4rem, 7vw, 5rem); line-height: .92; }
+.contact-texte .actions { margin-top: .5rem; }
+.contact-texte p { max-width: 44ch; font-size: 1.1rem; color: var(--sur-bleu-doux); }
+
+.coordonnees > div {
+  display: grid;
+  gap: .3rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--sur-bleu-trait);
+}
+.coordonnees dt {
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sur-bleu-doux);
+}
+.coordonnees dd {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.coordonnees dd a { text-decoration: none; transition: color .15s ease; }
+.coordonnees dd a:hover { color: var(--jaune); }
+.coordonnees .tel dd {
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-variant-numeric: tabular-nums;
+  color: var(--jaune);
+}
+.coordonnees .tel dd a:hover { color: var(--sur-bleu); }
+
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 2rem;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--sur-bleu-trait);
+  font-size: .9rem;
+  color: var(--sur-bleu-doux);
+}
+.pied .brand { font-size: 1.3rem; }
+.pied p a { text-underline-offset: 4px; transition: color .15s ease; }
+.pied p a:hover { color: var(--sur-bleu); }
+
+.appel-flottant { display: none; }
+
+/* ---------- Adaptations ---------- */
+
+@media (min-width: 860px) {
+  .hero-foot { grid-template-columns: minmax(0, 1fr) auto; }
+  .artisan { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); }
+}
+@media (min-width: 1100px) {
+  .hero-body { grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(2rem, 4vw, 4rem); }
+  .hero-body > h1 { grid-column: 1; grid-row: 1; }
+  .hero-body > .proof { grid-column: 1; grid-row: 2; }
+  .hero-body > .outils { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .outils { --g: clamp(20px, 1.9vw, 26px); flex-direction: column; flex-wrap: nowrap; width: auto; max-width: none; container-type: normal; }
+  .rang { display: flex; justify-content: center; gap: var(--g); }
+  .outil { order: 0; height: clamp(96px, 8.6vw, 124px); }
+  .hero-body > .hero-foot { grid-column: 1 / -1; grid-row: 3; }
+}
+@media (min-width: 900px) {
+  .contact-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; }
+}
+@media (max-width: 1000px) {
+  .carrelage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .carreau { min-height: 12rem; }
+}
+@media (max-width: 900px) {
+  .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reperes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reperes > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .reperes > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 800px) {
+  .uns { grid-template-columns: minmax(0, 1fr); }
+  .question { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  /* Photos côte à côte, à faire défiler du doigt : la suivante dépasse pour montrer qu'il y en a d'autres. */
+  .realisations {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: -20px;
+    padding: 0 20px .75rem;
+    scroll-padding-inline: 20px;
+  }
+  .realisations > li { flex: 0 0 78%; scroll-snap-align: start; }
+}
+@media (max-width: 880px) {
+  .nav .lien { display: none; }   /* en dessous, les cinq liens du menu ne tiennent plus à côté du téléphone */
+}
+@media (max-width: 760px) {
+  .appel-flottant {
+    display: inline-flex;
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 20;
+    box-shadow: 0 8px 24px var(--ombre);
+    transition: opacity .25s ease, transform .25s ease, visibility .25s;
+  }
+  .appel-flottant.is-cache { opacity: 0; visibility: hidden; transform: translateY(1rem); }
+}
+@media (max-width: 560px) {
+  .carrelage { grid-template-columns: minmax(0, 1fr); }
+  .carreau { min-height: 0; gap: .9rem; }
+  .carreau-tete { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .carreau-outil { width: 2.5rem; height: 2.5rem; }
+  .etapes { grid-template-columns: minmax(0, 1fr); }
+  .proof { flex-direction: column; gap: .3rem; }
+  .hero-foot .actions { flex-direction: column; flex-wrap: nowrap; }
+  .hero-foot .actions .btn { width: 100%; }
+}
+@media (max-width: 430px) {
+  .hero .kicker { font-size: .7rem; letter-spacing: .06em; }
+  :lang(ro) .hero .kicker { letter-spacing: .02em; }   /* l'intitulé roumain, plus long, reste sur une ligne */
+  /* En-tête : le nom, le choix de langue et le téléphone tiennent sur une ligne. */
+  .topbar { gap: .75rem; }
+  .nav { gap: .5rem; }
+  .brand { font-size: 1.5rem; }
+  .btn-petit { padding-inline: .8rem; font-size: .875rem; }
+  .langue { min-width: 2.1rem; padding-inline: .3rem; }
+}
+@media (max-width: 350px) {
+  /* Très petit écran : seule l'autre langue reste affichée, pour garder le téléphone sur la même ligne. */
+  .langue[aria-current] { display: none; }
+  .brand { font-size: 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+}

@@ -1,0 +1,4 @@
+# Photos d'origine : seules les versions WebP sont publiées.
+images/*.jpeg
+images/*.jpg
+images/*.heic
