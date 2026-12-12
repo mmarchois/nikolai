@@ -1,25 +1,27 @@
 # Nicolas, artisan tous corps d'état
 
-> Nicolas est un artisan tous corps d'état qui intervient à Paris et en petite couronne (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne), avec plus de 20 ans d'expérience. Il réalise lui-même tous les métiers d'un chantier (électricité, plomberie, sols, maçonnerie, plâtrerie, peinture, menuiserie), du petit dépannage à la rénovation complète. Il parle français et roumain. Téléphone : 07 66 63 26 03, du lundi au samedi de 8 h à 17 h.
+> Nicolas est plombier, électricien, peintre, plaquiste, carreleur, maçon et menuisier à Paris et en petite couronne (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne), avec plus de 20 ans d'expérience. Il réalise lui-même tous les métiers d'un chantier, du petit dépannage à la rénovation complète. Il parle français et roumain. Téléphone : 07 66 63 26 03, du lundi au samedi de 8 h à 17 h.
 
-Nicolas est à la fois électricien, plombier, carreleur, maçon, plaquiste, peintre et menuisier. Un artisan tous corps d'état est un professionnel du bâtiment qui prend en charge tous les métiers d'un chantier. Le client fait appel à un seul artisan pour l'ensemble des travaux, au lieu d'une entreprise par métier.
+On peut faire appel à Nicolas pour un seul métier, par exemple une fuite à réparer, une prise à ajouter ou une pièce à repeindre, comme pour un chantier qui en demande plusieurs. Ce type de professionnel s'appelle un artisan tous corps d'état : le client fait appel à un seul artisan pour l'ensemble des travaux, au lieu d'une entreprise par métier.
 
-## Services
+## Métiers et pages du site
 
-- Électricité : prises et interrupteurs, luminaires, tableau électrique, mise en sécurité, rénovation complète.
-- Plomberie : fuites, robinetterie, chauffe-eau, WC, raccordements, création de points d'eau.
-- Sols : carrelage, parquet, stratifié, sols souples, ragréage, plinthes.
-- Maçonnerie : ouvertures, murs, dalles et chapes, reprises d'enduit, petits ouvrages.
-- Plâtrerie et cloisons : cloisons, plaques de plâtre, faux plafonds, doublages, isolation.
-- Peinture et finitions : murs et plafonds, enduits, papier peint, boiseries.
-- Menuiserie : portes, placards et dressings sur mesure, habillages, terrasses en bois.
-- Salle de bain et cuisine : faïence, douche à l'italienne, pose des meubles, raccordements et finitions.
+Chaque métier a sa page, en français, avec le détail des prestations et des questions fréquentes.
+
+- [Plombier à Paris et en petite couronne](https://www.nicolas-artisan.fr/plombier-paris.html) : réparation de fuite, robinetterie, chauffe-eau électrique, WC et WC suspendus, création de points d'eau, plomberie de salle de bain.
+- [Électricien à Paris et en petite couronne](https://www.nicolas-artisan.fr/electricien-paris.html) : prises et interrupteurs, luminaires, tableau électrique, mise en sécurité, rénovation complète de l'installation.
+- [Peintre en bâtiment à Paris et en petite couronne](https://www.nicolas-artisan.fr/peintre-paris.html) : murs et plafonds, préparation des supports, enduits, boiseries, papier peint, reprise après un dégât des eaux.
+- [Plaquiste à Paris et en petite couronne](https://www.nicolas-artisan.fr/plaquiste-paris.html) : cloisons en plaques de plâtre, faux plafonds, doublages, isolation, bandes et enduits, habillages et coffrages.
+- [Carreleur à Paris et en petite couronne](https://www.nicolas-artisan.fr/carreleur-paris.html) : carrelage au sol, faïence, douche à l'italienne, préparation du support, carrelage extérieur, parquet et sols stratifiés.
+- [Maçon à Paris et en petite couronne](https://www.nicolas-artisan.fr/macon-paris.html) : ouvertures, murs et cloisons maçonnés, chapes et dalles, reprises d'enduit, petits ouvrages, démolition.
+- [Menuisier à Paris et en petite couronne](https://www.nicolas-artisan.fr/menuisier-paris.html) : portes intérieures, placards et dressings sur mesure, habillages, parquet, terrasses en bois, pose de cuisine.
+- [Rénovation de salle de bain à Paris et en petite couronne](https://www.nicolas-artisan.fr/renovation-salle-de-bain-paris.html) : dépose, plomberie, électricité, douche à l'italienne, carrelage et faïence, cloisons et peinture, par un seul artisan.
 
 Pour une salle de bain ou un appartement complet, Nicolas réalise lui-même la plomberie, l'électricité, les cloisons, les sols, la peinture et la menuiserie : le client n'a pas à faire venir plusieurs entreprises.
 
 ## Réalisations
 
-Le site montre des photos de chantiers, par exemple le raccordement d'une boîte de dérivation électrique et la pose de carrelage extérieur sur les marches d'un perron.
+Le site montre des photos de chantiers, par exemple le raccordement d'une boîte de dérivation électrique, la pose d'un bâti-support de WC suspendu, la découpe de rails métalliques pour une cloison et la pose de carrelage extérieur sur les marches d'un perron.
 
 ## Ce que change un seul artisan
 
@@ -49,8 +51,8 @@ Le site montre des photos de chantiers, par exemple le raccordement d'une boîte
 
 ## Versions du site
 
-- [Version française](https://www.nicolas-artisan.fr/) : page principale, en français.
-- [Versiunea în română](https://www.nicolas-artisan.fr/ro.html) : la même page en roumain, où Nicolas se présente sous son prénom Nikolai, pour les clients roumanophones (Moldavie, Roumanie) de Paris et de la petite couronne.
+- [Version française](https://www.nicolas-artisan.fr/) : page d'accueil, en français. Les pages par métier n'existent qu'en français.
+- [Versiunea în română](https://www.nicolas-artisan.fr/ro.html) : la page d'accueil en roumain, où Nicolas se présente sous son prénom Nikolai, pour les clients roumanophones (Moldavie, Roumanie) de Paris et de la petite couronne.
 
 ## Rezumat în română
 

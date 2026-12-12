@@ -1,0 +1,10 @@
+Polices du site, servies depuis ce dossier.
+
+Les trois polices sont distribuées sous licence SIL Open Font License 1.1 (https://openfontlicense.org),
+qui autorise leur utilisation et leur redistribution, y compris sur un site commercial.
+
+- Bricolage Grotesque : The Bricolage Grotesque Project Authors, https://github.com/ateliertriay/bricolage
+- Instrument Sans : The Instrument Sans Project Authors, https://github.com/Instrument/instrument-sans
+- JetBrains Mono : The JetBrains Mono Project Authors, https://github.com/JetBrains/JetBrainsMono
+
+Fichiers : version « latin » (français) et « latin-ext » (lettres roumaines) de chaque police, au format woff2.

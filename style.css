@@ -1,9 +1,66 @@
-/* Feuille de style commune aux deux versions du site : index.html (français) et ro.html (roumain). */
+/* Feuille de style commune à tout le site : l'accueil (index.html en français, ro.html en roumain),
+   les pages par métier (plombier-paris.html, electricien-paris.html, etc.) et la page introuvable (404.html). */
 
 /* Mise en page : bandeau bleu en ouverture et en clôture, contenu aligné à gauche sur 1200px,
    services posés comme un carrelage (joints de 1px), mètre ruban jaune en séparation.
    Couleurs : le bleu, le jaune et le rouge du drapeau moldave. Le rouge reste rare : chiffres
-   du mètre ruban, petit drapeau des intitulés et troisième panneau de « L'avantage ». */
+   du mètre ruban, petit drapeau des intitulés et détails des outils dessinés. */
+/* Polices hébergées sur le site (dossier fonts/), sans appel à un service extérieur. Chaque police a deux fichiers :
+   « latin » pour le français, « latin-ext » pour les lettres roumaines (ș, ț, ă). Le navigateur ne télécharge
+   que ceux dont la page a besoin (unicode-range). */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("fonts/instrument-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("fonts/instrument-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --bg: #F2F4F8;
   --surface: #FFFFFF;
@@ -250,6 +307,9 @@ a.langue:hover { background: var(--sur-bleu-trait); }
   padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 4.5rem);
 }
 .hero .kicker { color: var(--sur-bleu-doux); }
+/* L'intitulé du bandeau liste plusieurs métiers : sur petit écran il passe sur deux lignes équilibrées. */
+.hero h1 .kicker { align-items: flex-start; line-height: 1.45; text-wrap: balance; }
+.hero h1 .kicker::before { margin-top: .25em; }
 /* Le h1 réunit l'intitulé du métier (lu par les moteurs de recherche) et le slogan. */
 .hero h1 { display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); font-size: inherit; font-weight: inherit; }
 .hero h1 .slogan {
@@ -424,6 +484,7 @@ symbol { overflow: visible; }
   background: var(--line);
 }
 .carreau {
+  position: relative;
   display: grid;
   align-content: space-between;
   gap: 2.5rem;
@@ -445,10 +506,32 @@ symbol { overflow: visible; }
   letter-spacing: -.02em;
 }
 .carreau p { font-size: .98rem; line-height: 1.5; color: var(--muted); transition: color .2s ease; }
+/* Case qui mène à la page du métier : le lien du titre couvre toute la case, une flèche le signale. */
+.carreau h3 a { text-decoration: none; }
+.carreau h3 a::before { content: ""; position: absolute; inset: 0; }
+.carreau h3 a::after {
+  content: "→";
+  position: absolute;
+  top: clamp(1.5rem, 2.5vw, 2rem);
+  right: clamp(1.5rem, 2.5vw, 2rem);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--bleu-texte);
+  transition: transform .2s ease, color .2s ease;
+}
+.carreau h3 a:focus-visible { outline: none; }
+.carreau h3 a:focus-visible::before { outline: 3px solid var(--bleu-texte); outline-offset: -3px; }
 @media (hover: hover) {
   .carreau:hover { background: var(--bleu); color: var(--sur-bleu); --outil-metal: var(--sur-bleu); --outil-manche: var(--jaune); }
   .carreau:hover p { color: var(--sur-bleu-doux); }
+  .carreau:hover h3 a::after { color: var(--jaune); transform: translateX(4px); }
 }
+/* Petites cases, sans description : les autres métiers en bas des pages par métier. */
+.carrelage-mini .carreau { min-height: 0; padding-block: 1.25rem; }
+.carrelage-mini .carreau-tete { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; padding-right: 2rem; }
+.carrelage-mini .carreau-outil { width: 2.25rem; height: 2.25rem; }
+.carrelage-mini .carreau h3 { font-size: 1.2rem; }
+.carrelage-mini .carreau h3 a::after { top: 50%; translate: 0 -50%; font-size: 1.25rem; }
 .hors-liste { margin-top: 1.75rem; max-width: 60ch; color: var(--muted); }
 .hors-liste a { color: var(--bleu-texte); font-weight: 600; text-underline-offset: 4px; }
 
@@ -467,6 +550,7 @@ symbol { overflow: visible; }
   background: var(--line);
 }
 .realisation figcaption { display: grid; gap: .3rem; }
+.realisation-texte { margin-top: .15rem; font-size: .98rem; line-height: 1.5; color: var(--muted); }
 .realisation-metier {
   font-family: var(--font-mono);
   font-size: .78rem;
@@ -486,7 +570,7 @@ symbol { overflow: visible; }
 /* ---------- L'artisan : portrait et présentation ---------- */
 
 .artisan { display: grid; align-items: center; gap: clamp(2.25rem, 6vw, 5rem); }
-/* Cadre du portrait, posé sur un aplat jaune décalé. Tant que la photo n'est pas là, il montre quelques outils. */
+/* Cadre du portrait, posé sur un aplat jaune décalé. */
 .portrait {
   position: relative;
   width: min(100% - 14px, 21rem);
@@ -496,53 +580,13 @@ symbol { overflow: visible; }
   box-shadow: 14px 14px 0 var(--jaune);
 }
 .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.portrait-attente {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(2, auto);
-  place-content: center;
-  place-items: center;
-  gap: 1.5rem 1.75rem;
-  background-image:
-    linear-gradient(var(--sur-bleu-trait) 1px, transparent 1px),
-    linear-gradient(90deg, var(--sur-bleu-trait) 1px, transparent 1px);
-  background-size: 56px 56px;
-  --outil-metal: var(--sur-bleu);
-  --outil-manche: var(--jaune);
-  --outil-accent: var(--rouge);
-}
-.portrait-attente svg { display: block; width: auto; height: clamp(4rem, 18vw, 5.5rem); overflow: visible; }
 .artisan-texte { display: grid; justify-items: start; gap: 1.1rem; }
 .artisan-texte p:not(.kicker) { max-width: 56ch; font-size: 1.1rem; color: var(--muted); }
 .artisan-texte .btn { margin-top: .5rem; }
 
-/* ---------- L'avantage : 1 / 1 / 1 ---------- */
+/* ---------- Bande claire : une section sur deux ---------- */
 
 .bande { background: var(--surface); border-block: 1px solid var(--line); }
-/* Trois panneaux côte à côte dans l'ordre du drapeau moldave : bleu, jaune, rouge. */
-.uns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.un { display: grid; align-content: start; gap: 1rem; padding: clamp(1.75rem, 3vw, 2.5rem); }
-.un:nth-child(1) { background: var(--bleu); color: var(--sur-bleu); }
-.un:nth-child(2) { background: var(--jaune); color: var(--sur-jaune); }
-.un:nth-child(3) { background: var(--rouge); color: var(--sur-rouge); }
-.un h3 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 .75rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -.02em;
-}
-.un-chiffre {
-  font-size: clamp(5rem, 11vw, 9rem);
-  font-weight: 800;
-  line-height: .8;
-  letter-spacing: -.05em;
-}
 
 /* ---------- Méthode ---------- */
 
@@ -552,15 +596,15 @@ symbol { overflow: visible; }
   gap: 2rem clamp(1.5rem, 3vw, 2.5rem);
   counter-reset: etape;
 }
-.etape {
+.etape, .prestation {
   display: grid;
   align-content: start;
   gap: .6rem;
   padding-top: 1.25rem;
   border-top: 2px solid var(--ink);
-  counter-increment: etape;
 }
-.etape::before {
+.etape { counter-increment: etape; }
+.etape::before, .prestation::before {
   content: "Étape " counter(etape);   /* version roumaine : voir :lang(ro) juste en dessous */
   font-family: var(--font-mono);
   font-size: .8rem;
@@ -570,14 +614,84 @@ symbol { overflow: visible; }
   color: var(--bleu-texte);
 }
 :lang(ro) .etape::before { content: "Pasul " counter(etape); }
-.etape h3 {
+.etape h3, .prestation h3 {
   font-family: var(--font-display);
   font-size: 1.4rem;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -.02em;
 }
-.etape p { color: var(--muted); }
+.etape p, .prestation p { color: var(--muted); }
+
+/* ---------- Pages par métier ---------- */
+
+/* Bandeau : fil d'Ariane, nom du métier en grand, secteur, présentation, boutons et l'outil du métier. */
+.metier-corps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(1.25rem, 2.5vw, 1.75rem) 1.5rem;
+  padding-block: clamp(1.25rem, 4vw, 3rem) clamp(3rem, 6vw, 4.5rem);
+}
+.metier-corps > * { grid-column: 1 / -1; }
+.metier-corps > .fil { grid-column: 1; }
+.fil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem .6rem;
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sur-bleu-doux);
+}
+.fil a { text-underline-offset: 4px; transition: color .15s ease; }
+.fil a:hover { color: var(--sur-bleu); }
+.hero-metier h1 {
+  gap: clamp(.5rem, 1.2vw, .9rem);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "opsz" 96;
+}
+.hero-metier h1 em { font-size: clamp(3.2rem, 13vw, 8rem); line-height: .9; letter-spacing: -.045em; }
+.hero-metier h1 .long { font-size: clamp(2.5rem, 9.5vw, 6rem); }   /* « Rénovation de salle de bain » */
+.metier-lieu { font-size: clamp(1.5rem, 4.2vw, 2.75rem); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
+.metier-outil {
+  grid-column: 2;
+  grid-row: 1;
+  width: auto;
+  height: clamp(3.75rem, 15vw, 5rem);
+  overflow: visible;
+  --outil-metal: var(--sur-bleu);
+  --outil-manche: var(--jaune);
+  --outil-accent: var(--rouge);
+  animation: pose .55s cubic-bezier(.2, .9, .3, 1.25) .15s backwards;
+}
+
+/* Page introuvable (404.html) : même bandeau, deux phrases de présentation (français, puis roumain). */
+.introuvable h1 em { text-wrap: balance; }
+.introuvable .lead + .lead { margin-top: -.5rem; font-size: 1rem; }
+.introuvable .lead a { color: var(--sur-bleu); font-weight: 600; text-underline-offset: 4px; }
+
+/* Prestations : six lignes numérotées, comme les étapes de la méthode. */
+.prestations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem clamp(1.5rem, 3vw, 2.5rem);
+  counter-reset: prestation;
+}
+.prestation { counter-increment: prestation; }
+.prestation::before { content: counter(prestation, decimal-leading-zero); }
+.prestation a, .chantier .section-head a { color: var(--bleu-texte); font-weight: 600; text-underline-offset: 4px; }
+
+/* Photos du métier : le texte à gauche, une ou deux photos à droite (--photos). */
+.chantier { display: grid; gap: clamp(2rem, 5vw, 4rem); }
+.chantier .section-head { margin-bottom: 0; }
+.chantier .realisations {
+  grid-template-columns: repeat(var(--photos, 1), minmax(0, 1fr));
+  max-width: calc(var(--photos, 1) * 21rem);
+}
 
 /* ---------- Questions fréquentes ---------- */
 
@@ -664,6 +778,13 @@ symbol { overflow: visible; }
 @media (min-width: 860px) {
   .hero-foot { grid-template-columns: minmax(0, 1fr) auto; }
   .artisan { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); }
+  .chantier { grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--photos, 1) * 21rem)); align-items: center; }
+}
+@media (min-width: 1000px) {
+  /* Page métier : l'outil passe à droite du titre, en grand. */
+  .metier-corps { column-gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .metier-corps > * { grid-column: 1; }
+  .metier-outil { grid-column: 2; grid-row: 1 / span 4; align-self: center; height: clamp(12rem, 20vw, 17rem); }
 }
 @media (min-width: 1100px) {
   .hero-body { grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(2rem, 4vw, 4rem); }
@@ -683,13 +804,12 @@ symbol { overflow: visible; }
   .carreau { min-height: 12rem; }
 }
 @media (max-width: 900px) {
-  .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .etapes, .prestations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reperes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reperes > div:nth-child(odd) { padding-left: 0; border-left: 0; }
   .reperes > div:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 800px) {
-  .uns { grid-template-columns: minmax(0, 1fr); }
   .question { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
@@ -704,6 +824,7 @@ symbol { overflow: visible; }
     scroll-padding-inline: 20px;
   }
   .realisations > li { flex: 0 0 78%; scroll-snap-align: start; }
+  .chantier .realisations { max-width: none; }
 }
 @media (max-width: 880px) {
   .nav .lien { display: none; }   /* en dessous, les cinq liens du menu ne tiennent plus à côté du téléphone */
@@ -725,10 +846,13 @@ symbol { overflow: visible; }
   .carreau { min-height: 0; gap: .9rem; }
   .carreau-tete { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
   .carreau-outil { width: 2.5rem; height: 2.5rem; }
-  .etapes { grid-template-columns: minmax(0, 1fr); }
+  .carrelage-mini .carreau-outil { width: 2.25rem; height: 2.25rem; }
+  .carreau h3 a::after { top: 2rem; }   /* à la hauteur de l'outil et du titre */
+  .carreau-tete:has(a) { padding-right: 2rem; }
+  .etapes, .prestations { grid-template-columns: minmax(0, 1fr); }
   .proof { flex-direction: column; gap: .3rem; }
-  .hero-foot .actions { flex-direction: column; flex-wrap: nowrap; }
-  .hero-foot .actions .btn { width: 100%; }
+  .hero-foot .actions, .metier-corps .actions { flex-direction: column; flex-wrap: nowrap; }
+  .hero-foot .actions .btn, .metier-corps .actions .btn { width: 100%; }
 }
 @media (max-width: 430px) {
   .hero .kicker { font-size: .7rem; letter-spacing: .06em; }

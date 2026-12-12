@@ -1,4 +1,4 @@
-// Script commun aux deux versions du site : index.html (français) et ro.html (roumain).
+// Script commun à tout le site : l'accueil (index.html, ro.html) et les pages par métier.
 (function () {
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -66,6 +66,13 @@
     }, 2400);
   }
 
+  // Fichier ouvert directement depuis l'ordinateur, sans serveur : un lien « ./ » afficherait le dossier.
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href^="./"]').forEach(function (lien) {
+      lien.setAttribute('href', 'index.html' + lien.getAttribute('href').slice(2));
+    });
+  }
+
   // Changement de langue : on arrive sur la même rubrique dans l'autre version de la page.
   document.querySelectorAll('a[hreflang]').forEach(function (lien) {
     lien.addEventListener('click', function () {
@@ -73,10 +80,7 @@
       document.querySelectorAll('main section[id], footer[id]').forEach(function (zone) {
         if (zone.getBoundingClientRect().top < window.innerHeight / 2) rubrique = '#' + zone.id;
       });
-      var page = lien.getAttribute('href').split('#')[0];
-      // Fichier ouvert directement depuis l'ordinateur, sans serveur : « ./ » afficherait le dossier.
-      if (page === './' && location.protocol === 'file:') page = 'index.html';
-      lien.href = page + rubrique;
+      lien.href = lien.getAttribute('href').split('#')[0] + rubrique;
     });
   });
 })();

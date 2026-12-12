@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page introuvable | Nicolas, artisan à Paris</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0046AE">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230046AE'/%3E%3Crect x='26' y='28' width='12' height='24' rx='2' fill='%23fff'/%3E%3Ccircle cx='32' cy='16' r='7' fill='%23FFD200'/%3E%3C/svg%3E">
+<!-- Page affichée par l'hébergeur pour toute adresse qui n'existe pas. Elle peut donc s'afficher depuis n'importe
+     quelle adresse : tous ses liens commencent par « / » (à ouvrir sur le site en ligne, pas en fichier local). -->
+<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+
+<body id="top">
+
+<a class="evitement" href="#metiers">Aller au contenu</a>
+
+<!-- Planche des outils dessinés : chaque dessin est défini une fois ici, puis réutilisé dans la page. -->
+<svg class="dessins" aria-hidden="true" focusable="false">
+  <symbol id="o-marteau" viewBox="4.9 7.4 73.9 77.8" preserveAspectRatio="xMinYMid meet"><g transform="rotate(-38 50 50)">
+    <rect class="o-manche" x="45" y="30" width="10" height="62" rx="5"/>
+    <rect class="o-detail" x="45" y="72" width="10" height="5"/>
+    <path class="o-metal" d="M30 14h40a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H30l-14-8v-6z"/>
+  </g></symbol>
+  <symbol id="o-cle" viewBox="17.9 11 67.4 75.1" preserveAspectRatio="xMinYMid meet"><g transform="rotate(40 50 50)">
+    <rect class="o-metal" x="44.5" y="30" width="11" height="44" rx="2"/>
+    <path class="o-metal" d="M44 23V6.25A15 15 0 1 0 56 6.25V23z"/>
+    <path class="o-metal" fill-rule="evenodd" d="M50 71.5a10.5 10.5 0 1 0 0 21a10.5 10.5 0 1 0 0-21zM50 77.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9z"/>
+  </g></symbol>
+  <symbol id="o-ampoule" viewBox="25 0 62.1 94.7" preserveAspectRatio="xMinYMid meet"><g transform="rotate(12 50 50)">
+    <path class="o-rayon" d="M50 2v5M23 13l4 4M77 13l-4 4"/>
+    <path class="o-manche" d="M50 14a26 26 0 0 0-16.5 46.1c3.5 2.6 6.5 6 6.5 9.9h20c0-3.9 3-7.3 6.5-9.9A26 26 0 0 0 50 14z"/>
+    <rect class="o-metal" x="40" y="73" width="20" height="6" rx="2"/>
+    <rect class="o-metal" x="41.5" y="81" width="17" height="6" rx="2"/>
+    <rect class="o-metal" x="45" y="89" width="10" height="5" rx="2.5"/>
+  </g></symbol>
+  <symbol id="o-scie" viewBox="2.2 23.5 88.9 67" preserveAspectRatio="xMinYMid meet"><g transform="rotate(-30 50 50)">
+    <path class="o-metal" d="M34 34L94 46V54L89.9 58.9 85.5 55.7 82.6 60.4 78.1 57.2 75.2 61.8 70.8 58.6 67.9 63.3 63.4 60.1 60.5 64.8 56.1 61.6 53.2 66.2 48.7 63.1 45.8 67.7 41.4 64.5 38.5 69.2 34 66z"/>
+    <path class="o-manche" fill-rule="evenodd" d="M15 26h16a9 9 0 0 1 9 9v30a9 9 0 0 1-9 9H15a9 9 0 0 1-9-9V35a9 9 0 0 1 9-9zM21 38a6 6 0 0 0-6 6v12a6 6 0 0 0 12 0V44a6 6 0 0 0-6-6z"/>
+    <circle class="o-detail" cx="34" cy="33" r="2"/>
+    <circle class="o-detail" cx="34" cy="67" r="2"/>
+  </g></symbol>
+  <symbol id="o-perceuse" viewBox="10.7 21.7 84.1 73.2" preserveAspectRatio="xMinYMid meet"><g transform="rotate(-8 50 50)">
+    <rect class="o-metal" x="80" y="35" width="16" height="4" rx="2"/>
+    <path class="o-metal" d="M66 28l14 4v10l-14 4z"/>
+    <path class="o-manche" d="M26 46h20l-4 34H24z"/>
+    <rect class="o-manche" x="14" y="24" width="54" height="26" rx="8"/>
+    <rect class="o-accent" x="16" y="78" width="34" height="12" rx="4"/>
+    <rect class="o-detail" x="47" y="52" width="5" height="10" rx="2"/>
+    <rect class="o-detail" x="22" y="30" width="16" height="4" rx="2"/>
+  </g></symbol>
+  <symbol id="o-tournevis" viewBox="16.1 13.5 65.9 71.5" preserveAspectRatio="xMinYMid meet"><g transform="rotate(-42 50 50)">
+    <rect class="o-metal" x="47.5" y="46" width="5" height="36"/>
+    <path class="o-metal" d="M45 80h10l-2 13h-6z"/>
+    <rect class="o-manche" x="41" y="6" width="18" height="38" rx="8"/>
+    <rect class="o-accent" x="43" y="42" width="14" height="7" rx="2"/>
+  </g></symbol>
+  <symbol id="o-rouleau" viewBox="20.9 3.5 73 87.9" preserveAspectRatio="xMinYMid meet"><g transform="rotate(18 50 50)">
+    <path class="o-trait" stroke-width="5" d="M72 24h12v24H50v12"/>
+    <rect class="o-accent" x="14" y="12" width="60" height="24" rx="7"/>
+    <rect class="o-manche" x="43.5" y="58" width="13" height="34" rx="6"/>
+  </g></symbol>
+  <symbol id="o-niveau" viewBox="6.6 15.1 86.9 69.8" preserveAspectRatio="xMinYMid meet"><g transform="rotate(-35 50 50)">
+    <rect class="o-manche" x="4" y="39" width="92" height="22" rx="4"/>
+    <rect class="o-detail" x="27" y="39" width="3" height="22"/>
+    <rect class="o-detail" x="70" y="39" width="3" height="22"/>
+    <rect class="o-metal" x="40" y="44" width="20" height="12" rx="3"/>
+    <circle class="o-accent" cx="50" cy="50" r="3.2"/>
+    <circle class="o-metal" cx="16" cy="50" r="5.5"/>
+    <circle class="o-metal" cx="84" cy="50" r="5.5"/>
+  </g></symbol>
+  <symbol id="o-truelle" viewBox="21.9 14.3 58.9 72.9" preserveAspectRatio="xMinYMid meet"><g transform="rotate(-38 50 50)">
+    <path class="o-metal" d="M50 6 75 46Q50 58 25 46z"/>
+    <rect class="o-metal" x="47.5" y="50" width="5" height="16"/>
+    <rect class="o-manche" x="43" y="62" width="14" height="32" rx="7"/>
+  </g></symbol>
+</svg>
+
+<header class="hero hero-metier introuvable">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="/" aria-label="Nicolas, retour à l'accueil"><span aria-hidden="true">N<span class="point-i">i</span>colas</span></a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="lien" href="/#services">Tous les métiers</a>
+        <a class="lien" href="/#realisations">Réalisations</a>
+        <a class="lien" href="#contact">Contact</a>
+        <a class="btn btn-contour btn-petit" href="tel:+33766632603">07 66 63 26 03</a>
+      </nav>
+    </div>
+
+    <div class="metier-corps">
+      <p class="fil"><span>Erreur 404</span> <span aria-hidden="true">/</span> <span>Page introuvable</span></p>
+      <svg class="metier-outil" viewBox="0 0 73.9 77.8" aria-hidden="true" focusable="false"><use href="#o-marteau"/></svg>
+      <h1><span class="metier-lieu">Je sais tout faire.</span> <em class="long">Sauf trouver cette page.</em></h1>
+      <p class="lead">Cette page n'existe pas ou a changé d'adresse. Choisissez un métier ci-dessous, ou revenez à l'accueil.</p>
+      <p class="lead" lang="ro">Pagina nu există sau a fost mutată. <a href="/ro.html" hreflang="ro">Versiunea în română</a></p>
+      <div class="actions">
+        <a class="btn btn-jaune" href="/">Retour à l'accueil</a>
+        <a class="btn btn-contour" href="tel:+33766632603">Appeler le 07 66 63 26 03</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="metre" aria-hidden="true"><div class="metre-bande"></div></div>
+
+<main>
+
+  <section class="section" id="metiers">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Les pages du site</p>
+        <h2>Vous cherchiez un métier&nbsp;?</h2>
+      </div>
+
+      <ul class="carrelage carrelage-mini">
+        <li class="carreau">
+          <div class="carreau-tete">
+            <svg class="carreau-outil" aria-hidden="true" focusable="false"><use href="#o-cle"/></svg>
+            <h3><a href="/plombier-paris.html">Plombier</a></h3>
+          </div>
+        </li>
+        <li class="carreau">
+          <div class="carreau-tete">
+            <svg class="carreau-outil" aria-hidden="true" focusable="false"><use href="#o-ampoule"/></svg>
+            <h3><a href="/electricien-paris.html">Électricien</a></h3>
+          </div>
+        </li>
+        <li class="carreau">
+          <div class="carreau-tete">
+            <svg class="carreau-outil" aria-hidden="true" focusable="false"><use href="#o-rouleau"/></svg>
+            <h3><a href="/peintre-paris.html">Peintre</a></h3>
+          </div>
+        </li>
+        <li class="carreau">
+          <div class="carreau-tete">
+            <svg class="carreau-outil" aria-hidden="true" focusable="false"><use href="#o-perceuse"/></svg>
+            <h3><a href="/plaquiste-paris.html">Plaquiste</a></h3>
+          </div>
+        </li>
+        <li class="carreau">
+          <div class="carreau-tete">
+            <svg class="carreau-outil" aria-hidden="true" focusable="false"><use href="#o-niveau"/></svg>
+            <h3><a href="/carreleur-paris.html">Carreleur</a></h3>
+          </div>
+        </li>
+        <li class="carreau">
+          <div class="carreau-tete">
+            <svg class="carreau-outil" aria-hidden="true" focusable="false"><use href="#o-truelle"/></svg>
+            <h3><a href="/macon-paris.html">Maçon</a></h3>
+          </div>
+        </li>
+        <li class="carreau">
+          <div class="carreau-tete">
+            <svg class="carreau-outil" aria-hidden="true" focusable="false"><use href="#o-scie"/></svg>
+            <h3><a href="/menuisier-paris.html">Menuisier</a></h3>
+          </div>
+        </li>
+        <li class="carreau">
+          <div class="carreau-tete">
+            <svg class="carreau-outil" aria-hidden="true" focusable="false"><use href="#o-tournevis"/></svg>
+            <h3><a href="/renovation-salle-de-bain-paris.html">Salle de bain</a></h3>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-texte">
+        <p class="kicker">Contact</p>
+        <h2>Parlons de vos travaux.</h2>
+        <p>Décrivez-moi votre projet en quelques mots, par téléphone, par SMS ou par e&#8209;mail, avec des photos si possible.</p>
+        <div class="actions">
+          <a class="btn btn-jaune" href="tel:+33766632603">Appeler</a>
+          <a class="btn btn-contour" href="sms:+33766632603">Envoyer un SMS</a>
+        </div>
+      </div>
+
+      <dl class="coordonnees">
+        <div class="tel">
+          <dt>Téléphone</dt>
+          <dd><a href="tel:+33766632603">07 66 63 26 03</a></dd>
+        </div>
+        <div>
+          <dt>E-mail</dt>
+          <dd><a href="mailto:sticeanicolae@gmail.com?subject=Demande%20de%20devis">sticeanicolae@gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>Horaires</dt>
+          <dd>Du lundi au samedi, 8&nbsp;h à 17&nbsp;h</dd>
+        </div>
+        <div>
+          <dt>Secteur</dt>
+          <dd>Paris et petite couronne</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="pied">
+      <a class="brand" href="/" aria-label="Nicolas, retour à l'accueil"><span aria-hidden="true">N<span class="point-i">i</span>colas</span></a>
+      <p>© 2026 Nicolas, artisan à Paris et en petite couronne <span class="insecable">· <a href="/ro.html" hreflang="ro" lang="ro">Versiunea în română</a></span></p>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-jaune appel-flottant" href="tel:+33766632603">Appeler</a>
+
+<script src="/script.js"></script>
+
+</body>
+</html>
